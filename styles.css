@@ -77,3 +77,6 @@ a:focus-visible,button:focus-visible{outline:2px solid #b7d3e8;outline-offset:4p
 }
 @media(max-width:380px){.hero h1{font-size:56px}.hero-actions{align-items:flex-start;flex-direction:column}.project-meta{gap:8px}.project-link{padding:9px 8px;font-size:9px}}
 @media(prefers-reduced-motion:reduce){.pointer-glow{display:none}}
+
+.headline-shift{transition:opacity .28s ease,transform .28s ease,font-weight .7s ease,letter-spacing .7s ease,filter .7s ease}
+.headline-shift.is-changing{opacity:0;transform:translateY(9px)}
