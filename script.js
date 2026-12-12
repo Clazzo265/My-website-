@@ -4,19 +4,22 @@
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (menuButton && nav) {
-    const closeMenu = () => {
+    const closeMenu = (restoreFocus = false) => {
       nav.classList.remove('open');
       menuButton.setAttribute('aria-expanded', 'false');
       menuButton.setAttribute('aria-label', 'Open navigation');
+      if (restoreFocus) menuButton.focus();
     };
     menuButton.addEventListener('click', () => {
       const open = nav.classList.toggle('open');
       menuButton.setAttribute('aria-expanded', String(open));
       menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
     });
-    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => closeMenu()));
+    const desktopQuery = window.matchMedia('(min-width: 651px)');
+    desktopQuery.addEventListener?.('change', event => { if (event.matches) closeMenu(); });
     document.addEventListener('keydown', event => {
-      if (event.key === 'Escape') closeMenu();
+      if (event.key === 'Escape' && nav.classList.contains('open')) closeMenu(true);
     });
     document.addEventListener('click', event => {
       if (!nav.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
